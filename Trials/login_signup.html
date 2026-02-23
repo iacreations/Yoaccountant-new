@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Client Form</title>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <h2>Add New Client</h2>
+  <form id="clientForm">
+    <input type="text" id="name" placeholder="Client Name" required />
+    <input type="email" id="email" placeholder="Email" required />
+    <input type="text" id="phone" placeholder="Phone Number" />
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    // 🔧 Replace this config with your Firebase project config
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "SENDER_ID",
+      appId: "APP_ID"
+    };
+
+    // 🔥 Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // 📤 Submit Form Data to Firestore
+    document.getElementById("clientForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      db.collection("clients").add({
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value
+      }).then(() => {
+        alert("Client added successfully!");
+        document.getElementById("clientForm").reset();
+      }).catch((error) => {
+        console.error("Error adding document: ", error);
+      });
+    });
+  </script>
+</body>
+</html>
